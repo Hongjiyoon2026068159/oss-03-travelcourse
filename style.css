@@ -96,3 +96,23 @@ footer {
   color: var(--color-text-muted);
   font-size: 0.85rem;
 }
+/* 6. M3 Flexbox 카드 그리드 레이아웃 (반응형) */
+#course3-places ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+#course3-places .card {
+  flex: 1 1 250px;
+  margin-bottom: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
