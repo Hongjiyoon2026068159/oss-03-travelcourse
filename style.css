@@ -1,102 +1,134 @@
-/* 1. 팀 공통 컬러 변수 (대표 색상 4가지) */
+/* =========================================================
+   oss-03-travelcourse 공통 스타일시트 (Night Tour Theme)
+   ========================================================= */
+
 :root {
-  --color-bg-main: #0f172a;      /* 1) 메인 배경: 차분한 밤하늘 딥 네이비 */
-  --color-bg-surface: #1e293b;   /* 2) 카드/섹션 표면: 짙은 슬레이트 */
-  --color-accent: #f59e0b;       /* 3) 포인트 컬러: 야경 조명 앰버/골드 */
-  --color-text-main: #f8fafc;    /* 4) 기본 텍스트: 밝은 오프화이트 */
-  --color-text-muted: #cbd5e1;   /* 보조 설명 텍스트 */
-  --color-border: #334155;       /* 경계선 */
+  --bg-main: #0f172a;       /* 딥 네이비 배경 */
+  --bg-surface: #1e293b;    /* 슬레이트 카드·표 표면 */
+  --bg-surface-alt: #263348;/* 표 짝수 행·호버 표면 */
+  --accent: #f59e0b;        /* 앰버 골드 포인트 */
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --text-main: #f8fafc;     /* 기본 밝은 텍스트 */
+  --text-muted: #94a3b8;    /* 보조 설명·출처 텍스트 */
+  --border-color: #334155;  /* 은은한 구분선 */
 }
 
-/* 2. 기본 초기화 및 글꼴 설정 */
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  background-color: var(--color-bg-main);
-  color: var(--color-text-main);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.7;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
 }
 
-/* 3. 공통 헤더 & 내비게이션 */
+/* 1. 공통 Header & Navigation */
 header {
-  background-color: var(--color-bg-surface);
-  border-bottom: 1px solid var(--color-border);
-  padding: 20px 24px;
+  background: linear-gradient(145deg, #1e293b, #162033);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 header h1 {
-  margin: 0 0 6px;
-  font-size: 1.5rem;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
 }
 
-header p {
-  margin: 0 0 14px;
-  color: var(--color-text-muted);
+header > p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
 }
 
 nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  list-style: none;
 }
 
 nav a {
-  color: var(--color-text-main);
+  display: inline-block;
   text-decoration: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--color-border);
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
 nav a:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
 }
 
-/* 4. 메인 영역 & 섹션 기본 여백 */
+nav a.active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+}
+
+/* 2. 본문 섹션 공통 */
 main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 section {
-  margin-bottom: 28px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
-h2, h3 {
-  margin-top: 0;
-  color: var(--color-accent);
+section h2 {
+  font-size: 1.45rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
 }
 
-a {
-  color: var(--color-accent);
+section h3 {
+  font-size: 1.2rem;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* 5. 공통 푸터 & 출처 영역 */
-footer {
-  background-color: var(--color-bg-surface);
-  border-top: 1px solid var(--color-border);
-  padding: 20px 24px;
-  text-align: center;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
+section h3::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background-color: var(--accent);
+  border-radius: 2px;
 }
 
-.credit {
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-}
-/* 6. M3 Flexbox 카드 그리드 레이아웃 (반응형) */
+/* 3. Flexbox 카드 레이아웃 (M3 필수 Flexbox 영역) */
+.card-list,
 #course3-places ol {
   display: flex;
   flex-wrap: wrap;
@@ -105,14 +137,121 @@ footer {
   padding: 0;
 }
 
-#course3-places .card {
+.card {
   flex: 1 1 250px;
-  margin-bottom: 0;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.card strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+/* 4. 이동 동선 및 비교 표 (<table>) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+thead {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+th {
+  color: var(--accent);
+  font-weight: 700;
+  text-align: left;
+  padding: 13px 14px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 0.94rem;
+}
+
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.93rem;
+  color: var(--text-main);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--bg-surface-alt);
+}
+
+tbody tr:hover {
+  background-color: rgba(245, 158, 11, 0.08);
+}
+
+/* 5. 이미지 & 출처 표기 (.credit) */
+figure {
+  margin-top: 22px;
 }
 
 img {
   max-width: 100%;
   height: auto;
   display: block;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
 }
 
+.credit {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* 6. 공통 Footer */
+footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* 7. 모바일 반응형 */
+@media (max-width: 640px) {
+  body {
+    padding: 16px 14px 40px;
+  }
+
+  header h1 {
+    font-size: 1.35rem;
+  }
+
+  th, td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+}
